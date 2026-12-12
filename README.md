@@ -1,6 +1,8 @@
 # Digital Controller (Simulated) – Verilog
 
-Task 01: Specify logic. A small digital controller verified in ModelSim against a supplied 16-case truth table. The data is a fictional practice case, not a client project.
+Verilog digital controller (y = ~reset & enable & input_a & input_b), verified against a 16-case truth table in ModelSim.
+
+Task 01: Specify logic. The data is a fictional practice case, not a client project.
 
 ## Specification
 Inputs: `reset`, `enable`, `input_a`, `input_b`. Output: `y`.
@@ -12,11 +14,22 @@ The output is 1 only when enable, input_a and input_b are 1 and reset is 0. Rese
 ## Truth table
 | Case | reset | enable | input_a | input_b | y |
 |---|---|---|---|---|---|
-| T01–T07 | 0 | see CSV | | | 0 |
+| T01 | 0 | 0 | 0 | 0 | 0 |
+| T02 | 0 | 0 | 0 | 1 | 0 |
+| T03 | 0 | 0 | 1 | 0 | 0 |
+| T04 | 0 | 0 | 1 | 1 | 0 |
+| T05 | 0 | 1 | 0 | 0 | 0 |
+| T06 | 0 | 1 | 0 | 1 | 0 |
+| T07 | 0 | 1 | 1 | 0 | 0 |
 | T08 | 0 | 1 | 1 | 1 | **1** |
-| T09–T16 | 1 | see CSV | | | 0 |
-
-The full 16-row table is in `practice-data.csv` and in the report.
+| T09 | 1 | 0 | 0 | 0 | 0 |
+| T10 | 1 | 0 | 0 | 1 | 0 |
+| T11 | 1 | 0 | 1 | 0 | 0 |
+| T12 | 1 | 0 | 1 | 1 | 0 |
+| T13 | 1 | 1 | 0 | 0 | 0 |
+| T14 | 1 | 1 | 0 | 1 | 0 |
+| T15 | 1 | 1 | 1 | 0 | 0 |
+| T16 | 1 | 1 | 1 | 1 | 0 |
 
 ## Clock and reset assumptions
 - Reset is active-high: reset = 1 forces y = 0.
@@ -33,23 +46,24 @@ The full 16-row table is in `practice-data.csv` and in the report.
 | `controller_digital.v` | Design |
 | `controller_tb.v` | Testbench for all 16 cases, with waveform |
 | `controller_tt.v` | Testbench that prints the truth table |
-| `controller_val_tb.v` | Validation cases V1–V5 (normal, missing input, rule violation) |
+| `controller_val.v` | Validation cases V1–V5 (normal, missing input, rule violation) |
 | `practice-data.csv` | Original supplied input (unchanged) |
 | `data-dictionary.csv` | Original field definitions (unchanged) |
 | `validation-template.csv` | Test record: expected, observed, evidence |
-| `controller_op_waveform.PNG` | Waveform of the full run (0–160 ns) |
-| `controller_tt.PNG` | Transcript showing the truth table results |
-| `report` | Full report (PDF) |
+| `truth_table.png` | Transcript showing the truth table results |
+| `waveform.png` | Waveform of the full run (0–160 ns) |
+| Report PDF | Full report |
 | `CHANGES.md` | Explanation of changes |
 
 ## How to run (ModelSim)
+Truth table:
 ```
 vlib work
 vlog controller_digital.v controller_tt.v
 vsim work.truth_table_tb
 run -all
 ```
-For the waveform run:
+Waveform:
 ```
 vlog controller_digital.v controller_tb.v
 vsim -voptargs=+acc work.controller_tb
@@ -57,20 +71,20 @@ add wave -radix binary /controller_tb/*
 run -all
 wave zoom full
 ```
-For the validation cases:
+Validation cases:
 ```
-vlog controller_digital.v controller_val_tb.v
+vlog controller_digital.v controller_val.v
 vsim -voptargs=+acc work.controller_val_tb
 run -all
 ```
 
 ## Results
 - Truth table: 16 of 16 cases passed. y = 1 only for T08 (reset = 0, enable = 1, input_a = 1, input_b = 1).
-- Validation cases: [fill in after running `controller_val_tb.v`]
+- Validation cases: [fill in what ModelSim printed for V1 to V5]
 
-![Truth table transcript](<img width="521" height="283" alt="controller_tt" src="https://github.com/user-attachments/assets/27fd2108-9540-4d71-9df7-8479a4ca8bd4" />
+[Truth table transcript](<img width="326" height="228" alt="controller_tt" src="https://github.com/user-attachments/assets/ffca20e7-6400-4210-94f9-e9f46f6f2dc1" />
 )
-![Waveform](<img width="958" height="406" alt="controller_waveform" src="https://github.com/user-attachments/assets/d09be90f-e40a-4148-afb3-6031b13dd397" />
+[Waveform](<img width="958" height="406" alt="controller_waveform" src="https://github.com/user-attachments/assets/27bb264f-8a55-45f0-a915-97e7432053b5" />
 )
 
 ## Inputs and tools
