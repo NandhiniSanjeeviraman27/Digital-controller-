@@ -68,8 +68,10 @@ run -all
 - Truth table: 16 of 16 cases passed. y = 1 only for T08 (reset = 0, enable = 1, input_a = 1, input_b = 1).
 - Validation cases: [fill in after running `controller_val_tb.v`]
 
-![Truth table transcript](controller_tt.PNG)
-![Waveform](controller_op_waveform.PNG)
+![Truth table transcript](<img width="521" height="283" alt="controller_tt" src="https://github.com/user-attachments/assets/27fd2108-9540-4d71-9df7-8479a4ca8bd4" />
+)
+![Waveform](<img width="958" height="406" alt="controller_waveform" src="https://github.com/user-attachments/assets/d09be90f-e40a-4148-afb3-6031b13dd397" />
+)
 
 ## Inputs and tools
 Only the supplied `practice-data.csv` and `data-dictionary.csv` were used. Tool: ModelSim (Questa Starter Edition, free license). No credentials or personal data are included.
