@@ -1,0 +1,7 @@
+test_id,type,description,reset,enable,input_a,input_b,expected_y,observed_y,result,evidence
+TT,Normal (full table),All 16 cases from practice-data.csv,0/1,0/1,0/1,0/1,16 of 16 pass,16 of 16 passed,PASS,controller_tt.PNG
+V1,Normal,Case T08: all conditions met,0,1,1,1,1,1,PASS,controller_tt.PNG (row T8)
+V2,Normal,Case T16: reset overrides other inputs,1,1,1,1,0,0,PASS,controller_tt.PNG (row T16)
+V3,Missing input,"input_b unknown (x), other inputs valid",0,1,1,x,x,,,[screenshot of controller_val_tb Transcript]
+V4,Missing input (no effect),input_a unknown (x) but enable = 0,0,0,x,1,0,,,[screenshot of controller_val_tb Transcript]
+V5,Constraint violation (C1),"reset undriven (z), other inputs valid",z,1,1,1,x,,,[screenshot of controller_val_tb Transcript]
